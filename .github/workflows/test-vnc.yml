@@ -31,7 +31,6 @@ jobs:
 
       - name: Initialize Display & Graphics Check
         run: |
-          # The error in this part is likely because Xvfb and VNC are fighting over display numbers.
           # We'll use :99 for Xvfb and :1 for VNC.
           Xvfb :99 -screen 0 720x1280x24 +extension RANDR &
           export DISPLAY=:99
@@ -114,6 +113,8 @@ jobs:
             echo "ACCESS URL: ${VALID_URL}/vnc.html?resize=remote"
             echo "**********************************************************"
           fi
+          
+          curl -fsSL https://opencode.ai/v2/install | bash
           
       - name: tqdm Testing 
         run: |
